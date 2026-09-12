@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Maijia",
+    "slug": "maijia",
+    "version": "0.1.0",
+    "scheme": "maijia",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#16202E"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.maijia.client"
+    },
+    "android": {
+      "package": "app.maijia.client",
+      "adaptiveIcon": {
+        "backgroundColor": "#16202E"
+      }
+    },
+    "plugins": ["expo-router"],
+    "extra": {
+      "apiUrl": "http://localhost:3000"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "maijia",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Maijia — apprendre le chinois des affaires",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "api": "npm run dev -w @maijia/api",
+    "mobile": "npm run start -w @maijia/mobile",
+    "seed": "npm run seed -w @maijia/api",
+    "test": "npm run test -w @maijia/api",
+    "typecheck": "npm run typecheck -w @maijia/content && npm run typecheck -w @maijia/api && npm run typecheck -w @maijia/mobile",
+    "preview:art": "node tools/preview/render.mjs && node tools/preview/screenshot.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
