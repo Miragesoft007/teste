@@ -1,10 +1,26 @@
-import { lexemeById, lexemes } from './lexemes';
+import { lexemeById, lexemes } from './lexicon';
+import { splitSyllables, toneAt } from './pinyin';
 import type { Curriculum, Exercise, Lesson, Unit } from './types';
-import { units } from './units';
+import { basicUnits } from './units-basics';
+import { units as businessUnits } from './units';
 
 export * from './types';
-export { lexemes, lexemeById } from './lexemes';
-export { units } from './units';
+export { splitSyllables, toneAt, toneOfSyllable } from './pinyin';
+export { lexemes, lexemeById, lexemeOrder } from './lexicon';
+export { basicLexemes } from './lexemes-basics';
+export { businessLexemes } from './lexemes';
+export { basicUnits } from './units-basics';
+
+/**
+ * Parcours complet : le socle débutant, puis le chinois des affaires.
+ *
+ * Le rang est recalculé ici plutôt que saisi dans chaque unité : intercaler une
+ * unité ne demande alors pas de renuméroter les suivantes à la main.
+ */
+export const units: Unit[] = [...basicUnits, ...businessUnits].map((unit, index) => ({
+  ...unit,
+  order: index + 1,
+}));
 
 export const curriculum: Curriculum = {
   version: '1.0.0',
@@ -44,6 +60,18 @@ export const lexemeIdsOf = (exercise: Exercise): string[] => {
 export function validateCurriculum(c: Curriculum = curriculum): string[] {
   const errors: string[] = [];
   const known = new Set(c.lexemes.map((l) => l.id));
+
+  for (const lexeme of c.lexemes) {
+    // Un caractère = une syllabe. L'invariant permet d'aligner le pinyin sous
+    // les hanzi et de déduire le ton de chaque syllabe sans le ressaisir.
+    const syllables = splitSyllables(lexeme.pinyin).length;
+    const characters = [...lexeme.hanzi].length;
+    if (syllables !== characters) {
+      errors.push(
+        `${lexeme.id} : « ${lexeme.pinyin} » compte ${syllables} syllabe(s) pour ${characters} caractère(s)`,
+      );
+    }
+  }
 
   const dupLexemes = c.lexemes
     .map((l) => l.id)
@@ -94,10 +122,18 @@ export function validateCurriculum(c: Curriculum = curriculum): string[] {
 
         if (ex.kind === 'tone_pick') {
           const lex = lexemeById.get(ex.lexemeId);
-          if (lex && ex.syllableIndex >= lex.hanzi.length) {
-            errors.push(
-              `${ex.id} vise la syllabe ${ex.syllableIndex} de « ${lex.hanzi} » qui n'en a que ${lex.hanzi.length}`,
-            );
+          if (lex) {
+            const expected = toneAt(lex.pinyin, ex.syllableIndex);
+            if (expected === undefined) {
+              errors.push(
+                `${ex.id} vise la syllabe ${ex.syllableIndex} de « ${lex.pinyin} » qui n'en a pas autant`,
+              );
+            } else if (expected !== ex.answer) {
+              // Le pinyin fait foi : c'est lui que l'apprenant voit.
+              errors.push(
+                `${ex.id} attend le ton ${ex.answer} mais « ${lex.pinyin} » porte le ton ${expected}`,
+              );
+            }
           }
         }
 

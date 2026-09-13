@@ -10,6 +10,9 @@ export type Register = 'neutral' | 'polite' | 'formal';
 
 /** Scènes illustrées ; chaque unité en choisit une. */
 export type SceneKey =
+  | 'sounds'
+  | 'numbers'
+  | 'calendar'
   | 'handshake'
   | 'office'
   | 'boardroom'

@@ -1,12 +1,13 @@
 import type { Lexeme } from './types';
 
 /**
- * Lexique du chinois des affaires.
+ * Lexique du chinois des affaires — s'apprend après le socle débutant
+ * (`lexemes-basics.ts`), qui en fournit la grammaire et les nombres.
  *
  * Les `note` ne sont pas décoratives : elles portent la pragmatique que les
  * manuels omettent (registre, hiérarchie, formules de politesse figées).
  */
-export const lexemes: Lexeme[] = [
+export const businessLexemes: Lexeme[] = [
   // — Unité 1 : première rencontre ——————————————————————————————
   {
     id: 'nin-hao',
@@ -19,7 +20,7 @@ export const lexemes: Lexeme[] = [
   {
     id: 'qingwen',
     hanzi: '请问',
-    pinyin: 'qǐngwèn',
+    pinyin: 'qǐng wèn',
     fr: 'excusez-moi (puis-je demander)',
     register: 'polite',
     note: "S'emploie en tête de question pour l'adoucir. Poser une question sans 请问 à un inconnu paraît abrupt.",
@@ -27,7 +28,7 @@ export const lexemes: Lexeme[] = [
   {
     id: 'guixing',
     hanzi: '贵姓',
-    pinyin: 'guìxìng',
+    pinyin: 'guì xìng',
     fr: 'votre nom de famille (poli)',
     register: 'formal',
     note: '« 您贵姓 ? » littéralement « votre honorable nom ». La réponse attendue est « 免贵姓 X » ou simplement « 我姓 X ». Ne dites jamais 我贵姓 de vous-même.',
@@ -42,7 +43,7 @@ export const lexemes: Lexeme[] = [
   {
     id: 'mingpian',
     hanzi: '名片',
-    pinyin: 'míngpiàn',
+    pinyin: 'míng piàn',
     fr: 'carte de visite',
     register: 'neutral',
     note: 'Se tend et se reçoit à deux mains, texte face au destinataire. On la lit quelques secondes avant de la poser sur la table — jamais dans la poche arrière.',
@@ -50,14 +51,14 @@ export const lexemes: Lexeme[] = [
   {
     id: 'gongsi',
     hanzi: '公司',
-    pinyin: 'gōngsī',
+    pinyin: 'gōng sī',
     fr: 'entreprise',
     register: 'neutral',
   },
   {
     id: 'jingli',
     hanzi: '经理',
-    pinyin: 'jīnglǐ',
+    pinyin: 'jīng lǐ',
     fr: 'directeur, manager',
     register: 'neutral',
     note: "On s'adresse aux gens par leur titre : « 王经理 » (directeur Wang), pas par le prénom. Le titre suit le nom de famille.",
@@ -65,7 +66,7 @@ export const lexemes: Lexeme[] = [
   {
     id: 'zongjingli',
     hanzi: '总经理',
-    pinyin: 'zǒngjīnglǐ',
+    pinyin: 'zǒng jīng lǐ',
     fr: 'directeur général',
     register: 'neutral',
     note: 'Souvent abrégé en 王总 — plus court et plus déférent que 王经理.',
@@ -73,14 +74,14 @@ export const lexemes: Lexeme[] = [
   {
     id: 'xiansheng',
     hanzi: '先生',
-    pinyin: 'xiānsheng',
+    pinyin: 'xiān sheng',
     fr: 'Monsieur',
     register: 'polite',
   },
   {
     id: 'nushi',
     hanzi: '女士',
-    pinyin: 'nǚshì',
+    pinyin: 'nǚ shì',
     fr: 'Madame',
     register: 'formal',
     note: '女士 est neutre quant au statut marital, contrairement à 太太. C’est le terme sûr à l’écrit et en réunion.',
@@ -88,14 +89,14 @@ export const lexemes: Lexeme[] = [
   {
     id: 'renshi-gaoxing',
     hanzi: '认识您很高兴',
-    pinyin: 'rènshi nín hěn gāoxìng',
+    pinyin: 'rèn shi nín hěn gāo xìng',
     fr: 'enchanté de faire votre connaissance',
     register: 'formal',
   },
   {
     id: 'duo-guanzhao',
     hanzi: '请多关照',
-    pinyin: 'qǐng duō guānzhào',
+    pinyin: 'qǐng duō guān zhào',
     fr: 'merci de votre bienveillance',
     register: 'formal',
     note: "Formule rituelle de fin de présentation, sans équivalent français. Elle signale qu'on se place en position d'apprenant dans la relation — très bien reçue d'un étranger.",
@@ -105,21 +106,21 @@ export const lexemes: Lexeme[] = [
   {
     id: 'bumen',
     hanzi: '部门',
-    pinyin: 'bùmén',
+    pinyin: 'bù mén',
     fr: 'département, service',
     register: 'neutral',
   },
   {
     id: 'xiaoshou',
     hanzi: '销售',
-    pinyin: 'xiāoshòu',
+    pinyin: 'xiāo shòu',
     fr: 'ventes',
     register: 'neutral',
   },
   {
     id: 'shichang',
     hanzi: '市场',
-    pinyin: 'shìchǎng',
+    pinyin: 'shì chǎng',
     fr: 'marché, marketing',
     register: 'neutral',
     note: '市场部 = service marketing ; 市场 seul = le marché. Le contexte tranche.',
@@ -127,14 +128,14 @@ export const lexemes: Lexeme[] = [
   {
     id: 'caiwu',
     hanzi: '财务',
-    pinyin: 'cáiwù',
+    pinyin: 'cái wù',
     fr: 'finance, comptabilité',
     register: 'neutral',
   },
   {
     id: 'fuze',
     hanzi: '负责',
-    pinyin: 'fùzé',
+    pinyin: 'fù zé',
     fr: 'être responsable de',
     register: 'neutral',
     note: '« 我负责亚洲市场 » — je m’occupe du marché asiatique. Verbe clé pour se présenter.',
@@ -142,7 +143,7 @@ export const lexemes: Lexeme[] = [
   {
     id: 'kehu',
     hanzi: '客户',
-    pinyin: 'kèhù',
+    pinyin: 'kè hù',
     fr: 'client (entreprise)',
     register: 'neutral',
     note: '客户 = client d’affaires ; 顾客 (gùkè) = client de magasin. Confondre les deux fait amateur.',
@@ -150,35 +151,35 @@ export const lexemes: Lexeme[] = [
   {
     id: 'chanpin',
     hanzi: '产品',
-    pinyin: 'chǎnpǐn',
+    pinyin: 'chǎn pǐn',
     fr: 'produit',
     register: 'neutral',
   },
   {
     id: 'gongchang',
     hanzi: '工厂',
-    pinyin: 'gōngchǎng',
+    pinyin: 'gōng chǎng',
     fr: 'usine',
     register: 'neutral',
   },
   {
     id: 'zongbu',
     hanzi: '总部',
-    pinyin: 'zǒngbù',
+    pinyin: 'zǒng bù',
     fr: 'siège social',
     register: 'neutral',
   },
   {
     id: 'tongshi',
     hanzi: '同事',
-    pinyin: 'tóngshì',
+    pinyin: 'tóng shì',
     fr: 'collègue',
     register: 'neutral',
   },
   {
     id: 'jieshao',
     hanzi: '介绍',
-    pinyin: 'jièshào',
+    pinyin: 'jiè shào',
     fr: 'présenter, introduire',
     register: 'neutral',
   },
@@ -187,14 +188,14 @@ export const lexemes: Lexeme[] = [
   {
     id: 'huiyi',
     hanzi: '会议',
-    pinyin: 'huìyì',
+    pinyin: 'huì yì',
     fr: 'réunion',
     register: 'neutral',
   },
   {
     id: 'kaihui',
     hanzi: '开会',
-    pinyin: 'kāihuì',
+    pinyin: 'kāi huì',
     fr: 'tenir une réunion',
     register: 'neutral',
     note: 'Verbe-objet : on ne peut pas dire 开会议. Pour « une réunion avec vous » : 跟您开会.',
@@ -202,14 +203,14 @@ export const lexemes: Lexeme[] = [
   {
     id: 'anpai',
     hanzi: '安排',
-    pinyin: 'ānpái',
+    pinyin: 'ān pái',
     fr: 'organiser, planifier',
     register: 'neutral',
   },
   {
     id: 'fangbian',
     hanzi: '方便',
-    pinyin: 'fāngbiàn',
+    pinyin: 'fāng biàn',
     fr: 'commode, arranger',
     register: 'polite',
     note: '« 您明天方便吗 ? » est la façon polie de proposer un créneau. Demander 你有空吗 est plus direct, donc réservé aux collègues proches.',
@@ -217,49 +218,49 @@ export const lexemes: Lexeme[] = [
   {
     id: 'richeng',
     hanzi: '日程',
-    pinyin: 'rìchéng',
+    pinyin: 'rì chéng',
     fr: 'agenda, emploi du temps',
     register: 'neutral',
   },
   {
     id: 'queren',
     hanzi: '确认',
-    pinyin: 'quèrèn',
+    pinyin: 'què rèn',
     fr: 'confirmer',
     register: 'neutral',
   },
   {
     id: 'tuichi',
     hanzi: '推迟',
-    pinyin: 'tuīchí',
+    pinyin: 'tuī chí',
     fr: 'reporter, repousser',
     register: 'neutral',
   },
   {
     id: 'canjia',
     hanzi: '参加',
-    pinyin: 'cānjiā',
+    pinyin: 'cān jiā',
     fr: 'participer à, assister à',
     register: 'neutral',
   },
   {
     id: 'huiyishi',
     hanzi: '会议室',
-    pinyin: 'huìyìshì',
+    pinyin: 'huì yì shì',
     fr: 'salle de réunion',
     register: 'neutral',
   },
   {
     id: 'mingtian',
     hanzi: '明天',
-    pinyin: 'míngtiān',
+    pinyin: 'míng tiān',
     fr: 'demain',
     register: 'neutral',
   },
   {
     id: 'xiawu',
     hanzi: '下午',
-    pinyin: 'xiàwǔ',
+    pinyin: 'xià wǔ',
     fr: 'après-midi',
     register: 'neutral',
   },
@@ -276,21 +277,21 @@ export const lexemes: Lexeme[] = [
   {
     id: 'jiage',
     hanzi: '价格',
-    pinyin: 'jiàgé',
+    pinyin: 'jià gé',
     fr: 'prix',
     register: 'neutral',
   },
   {
     id: 'baojia',
     hanzi: '报价',
-    pinyin: 'bàojià',
+    pinyin: 'bào jià',
     fr: 'devis, cotation',
     register: 'neutral',
   },
   {
     id: 'zhekou',
     hanzi: '折扣',
-    pinyin: 'zhékòu',
+    pinyin: 'zhé kòu',
     fr: 'remise',
     register: 'neutral',
     note: 'Attention au calcul : 八折 = −20 % (on paie 80 %), pas −80 %. Le chiffre dit ce qui reste à payer.',
@@ -306,62 +307,58 @@ export const lexemes: Lexeme[] = [
   {
     id: 'shuliang',
     hanzi: '数量',
-    pinyin: 'shùliàng',
+    pinyin: 'shù liàng',
     fr: 'quantité',
     register: 'neutral',
   },
   {
     id: 'dingdan',
     hanzi: '订单',
-    pinyin: 'dìngdān',
+    pinyin: 'dìng dān',
     fr: 'commande, bon de commande',
     register: 'neutral',
   },
   {
     id: 'jiaohuo',
     hanzi: '交货',
-    pinyin: 'jiāohuò',
+    pinyin: 'jiāo huò',
     fr: 'livraison',
     register: 'neutral',
   },
   {
     id: 'fukuan',
     hanzi: '付款',
-    pinyin: 'fùkuǎn',
+    pinyin: 'fù kuǎn',
     fr: 'paiement, régler',
     register: 'neutral',
   },
   {
     id: 'hetong',
     hanzi: '合同',
-    pinyin: 'hétong',
+    pinyin: 'hé tong',
     fr: 'contrat',
     register: 'neutral',
   },
   {
     id: 'tanpan',
     hanzi: '谈判',
-    pinyin: 'tánpàn',
+    pinyin: 'tán pàn',
     fr: 'négociation',
     register: 'neutral',
   },
   {
     id: 'tiaojian',
     hanzi: '条件',
-    pinyin: 'tiáojiàn',
+    pinyin: 'tiáo jiàn',
     fr: 'conditions, termes',
     register: 'neutral',
   },
   {
     id: 'kaolu',
     hanzi: '考虑',
-    pinyin: 'kǎolǜ',
+    pinyin: 'kǎo lǜ',
     fr: 'réfléchir, étudier',
     register: 'neutral',
     note: '« 我们考虑一下 » — « nous allons y réfléchir ». C’est très souvent un refus poli : un non frontal ferait perdre la face aux deux parties. Lisez-le comme un signal, pas comme une promesse.',
   },
 ];
-
-export const lexemeById: ReadonlyMap<string, Lexeme> = new Map(
-  lexemes.map((l) => [l.id, l]),
-);

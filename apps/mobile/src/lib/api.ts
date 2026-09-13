@@ -20,7 +20,7 @@ export interface User {
   xp: number;
   streak: number;
   lastActiveDay: string | null;
-  dailyGoalXp: number;
+  dailyGoalWords: number;
 }
 
 export interface UnitSummary {
@@ -43,7 +43,7 @@ export interface UnitSummary {
 export interface Progress {
   totalXp: number;
   streak: number;
-  dailyGoalXp: number;
+  /** XP gagnés aujourd'hui ; l'objectif du jour, lui, est en mots (voir /daily). */
   todayXp: number;
   dueCount: number;
   lessons: Array<{
@@ -61,6 +61,18 @@ export interface DueCard {
   dueAt: string;
   intervalDays: number;
   reps: number;
+}
+
+export interface DailyPlan {
+  goalWords: number;
+  introducedToday: number;
+  remaining: number;
+  newLexemeIds: string[];
+  goalReached: boolean;
+  curriculumExhausted: boolean;
+  newWords: Lexeme[];
+  dueCount: number;
+  streak: number;
 }
 
 export class ApiError extends Error {
@@ -122,6 +134,22 @@ export const api = {
     }),
 
   me: (token: string) => request<{ user: User }>('/auth/me', { token }),
+
+  daily: (token: string) => request<DailyPlan>('/daily', { token }),
+
+  learnWord: (token: string, lexemeId: string) =>
+    request<{ lexemeId: string; introducedToday: number }>('/daily/learn', {
+      method: 'POST',
+      token,
+      body: { lexemeId },
+    }),
+
+  setDailyGoal: (token: string, dailyGoalWords: number) =>
+    request<{ dailyGoalWords: number }>('/daily/goal', {
+      method: 'PATCH',
+      token,
+      body: { dailyGoalWords },
+    }),
 
   units: () => request<UnitSummary[]>('/units'),
 

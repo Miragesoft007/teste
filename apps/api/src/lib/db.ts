@@ -80,6 +80,19 @@ const MIGRATIONS: string[] = [
   );
   CREATE INDEX idx_review_user ON review_log(user_id, reviewed_at);
   `,
+
+  // 2 — objectif quotidien exprimé en mots nouveaux.
+  //
+  // L'objectif en XP ne dit rien à un débutant : « 30 XP » n'est pas un volume
+  // d'apprentissage, « 20 mots » si. `created_at` sur les cartes permet de
+  // compter les mots découverts aujourd'hui — la date d'échéance ne le peut
+  // pas, elle bouge à chaque révision.
+  `
+  ALTER TABLE users ADD COLUMN daily_goal_words INTEGER NOT NULL DEFAULT 20;
+  ALTER TABLE cards ADD COLUMN created_at TEXT NOT NULL DEFAULT '';
+  UPDATE cards SET created_at = due_at WHERE created_at = '';
+  CREATE INDEX idx_cards_created ON cards(user_id, created_at);
+  `,
 ];
 
 /** Applique les migrations manquantes ; idempotent. */

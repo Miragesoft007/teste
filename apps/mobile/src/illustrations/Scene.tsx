@@ -377,7 +377,211 @@ function Airport() {
   );
 }
 
+
+/**
+ * Les quatre tons, dessinés par leur courbe mélodique.
+ *
+ * Le contour du ton *est* l'explication : plat, montant, creusé, tombant. Une
+ * icône générique n'apprendrait rien ; ce dessin, si.
+ */
+function Sounds() {
+  // Contour de chaque ton, dans une case de 38 de large : plat, montant,
+  // creusé, tombant. Les cases sont espacées — collées, les quatre courbes se
+  // lisent comme une seule ligne brisée.
+  const contours = [
+    'M0 16 L38 16',
+    'M0 54 L38 12',
+    'M0 24 Q19 64 38 20',
+    'M0 10 L38 58',
+  ];
+  return (
+    <G>
+      <Backdrop id="sounds" from="#8E5FBD" to="#5E3585" />
+
+      {/* Profil qui parle */}
+      <Circle cx="50" cy="96" r="30" fill={SKIN} />
+      <Path d="M22 80 Q 50 52 78 80 Q 50 64 22 80 Z" fill={palette.ink} />
+      <Circle cx="64" cy="92" r="2.6" fill={palette.ink} />
+      {/* Bouche ouverte : la voyelle est en train d'être prononcée */}
+      <Ellipse cx="70" cy="106" rx="6" ry="8" fill="#8E4A3E" />
+
+      {/* Ondes sonores */}
+      {[0, 1].map((i) => (
+        <Path
+          key={i}
+          d={`M90 ${96 - 13 * (i + 1)} Q ${98 + i * 6} 96 90 ${96 + 13 * (i + 1)}`}
+          stroke={palette.white}
+          strokeWidth="2.5"
+          fill="none"
+          opacity={0.45 - i * 0.15}
+          strokeLinecap="round"
+        />
+      ))}
+
+      {/* Les quatre tons, chacun dans sa case */}
+      {contours.map((d, i) => {
+        const x = 118 + i * 50;
+        return (
+          <G key={d} transform={`translate(${x} 52)`}>
+            <Rect
+              x="-6"
+              y="-6"
+              width="50"
+              height="82"
+              rx="8"
+              fill={palette.white}
+              opacity={0.1}
+            />
+            <Path
+              d={d}
+              stroke={i === 2 ? palette.gold : palette.white}
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            />
+            {/* Numéro du ton en bâtonnets : un chiffre dessiné reste lisible
+                partout, contrairement à du texte qui dépend d'une police. */}
+            {Array.from({ length: i + 1 }).map((_, tick) => (
+              <Rect
+                key={tick}
+                x={19 - (i + 1) * 3 + tick * 6}
+                y="62"
+                width="3"
+                height="9"
+                rx="1.5"
+                fill={palette.white}
+                opacity={0.9}
+              />
+            ))}
+          </G>
+        );
+      })}
+    </G>
+  );
+}
+
+/** Un boulier : l'objet du calcul chinois, et il compte par tranches. */
+function Numbers() {
+  const rods = [0, 1, 2, 3, 4, 5, 6];
+  const frame = { x: 26, y: 30, w: 268, h: 130 };
+  const deck = 76;
+  return (
+    <G>
+      <Backdrop id="numbers" from="#E0A63A" to="#B87A14" />
+
+      <Rect {...{ x: frame.x, y: frame.y, width: frame.w, height: frame.h }} rx="9" fill="#7A4A22" />
+      <Rect
+        x={frame.x + 8}
+        y={frame.y + 8}
+        width={frame.w - 16}
+        height={frame.h - 16}
+        rx="5"
+        fill="#C9903F"
+      />
+      {/* Barre de séparation : au-dessus les cinquaines, en dessous les unités */}
+      <Rect x={frame.x + 8} y={deck} width={frame.w - 16} height="8" fill="#7A4A22" />
+
+      {rods.map((rod) => {
+        const x = frame.x + 30 + rod * 35;
+        return (
+          <G key={rod}>
+            <Rect x={x - 1.5} y={frame.y + 10} width="3" height={frame.h - 20} fill="#8E5C2E" />
+            {/* Boule haute, poussée vers la barre sur les trois premières tiges */}
+            <Ellipse
+              cx={x}
+              cy={rod < 3 ? deck - 10 : frame.y + 26}
+              rx="12"
+              ry="7"
+              fill={palette.paper}
+            />
+            {/* Boules basses */}
+            {[0, 1, 2, 3].map((bead) => (
+              <Ellipse
+                key={bead}
+                cx={x}
+                cy={deck + 22 + bead * 15 - (rod % 2 === 0 && bead === 0 ? 8 : 0)}
+                rx="12"
+                ry="7"
+                fill={bead === 0 && rod % 2 === 0 ? palette.cinnabar : palette.paper}
+              />
+            ))}
+          </G>
+        );
+      })}
+    </G>
+  );
+}
+
+/** Calendrier et horloge : les dates chinoises vont du plus grand au plus petit. */
+function Calendar() {
+  const dots = Array.from({ length: 20 }, (_, i) => i);
+  return (
+    <G>
+      <Backdrop id="calendar" from="#2AA183" to="#166B55" />
+
+      {/* Anneaux de suspension */}
+      {[64, 92, 120].map((x) => (
+        <Path
+          key={x}
+          d={`M${x} 12 L${x} 34`}
+          stroke={palette.paperEdge}
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+      ))}
+
+      <Rect x="30" y="26" width="152" height="136" rx="8" fill={palette.paper} />
+      <Rect x="30" y="26" width="152" height="26" rx="8" fill={palette.cinnabar} />
+      <Rect x="30" y="44" width="152" height="8" fill={palette.cinnabar} />
+
+      {dots.map((i) => {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const cx = 52 + col * 28;
+        const cy = 72 + row * 22;
+        const marked = i === 12;
+        return (
+          <G key={i}>
+            {marked && <Circle cx={cx} cy={cy} r="11" fill={palette.cinnabar} />}
+            <Rect
+              x={cx - 7}
+              y={cy - 2.5}
+              width="14"
+              height="5"
+              rx="2.5"
+              fill={marked ? palette.white : palette.paperEdge}
+            />
+          </G>
+        );
+      })}
+
+      {/* Horloge — 3 h 30, l'heure de l'exemple 三点半 */}
+      <Circle cx="248" cy="96" r="46" fill={palette.paper} />
+      <Circle cx="248" cy="96" r="46" fill="none" stroke={palette.ink} strokeWidth="4" />
+      {[0, 1, 2, 3].map((i) => (
+        <Rect
+          key={i}
+          x={246}
+          y={56}
+          width="4"
+          height="9"
+          rx="2"
+          fill={palette.inkMuted}
+          transform={`rotate(${i * 90} 248 96)`}
+        />
+      ))}
+      <Path d="M248 96 L276 96" stroke={palette.ink} strokeWidth="5" strokeLinecap="round" />
+      <Path d="M248 96 L248 128" stroke={palette.cinnabar} strokeWidth="4" strokeLinecap="round" />
+      <Circle cx="248" cy="96" r="5" fill={palette.ink} />
+    </G>
+  );
+}
+
 const SCENES: Record<SceneKey, () => React.JSX.Element> = {
+  sounds: Sounds,
+  numbers: Numbers,
+  calendar: Calendar,
   handshake: Handshake,
   office: Office,
   boardroom: Boardroom,

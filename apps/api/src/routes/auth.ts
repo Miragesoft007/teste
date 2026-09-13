@@ -11,7 +11,7 @@ interface UserRow {
   xp: number;
   streak: number;
   last_active_day: string | null;
-  daily_goal_xp: number;
+  daily_goal_words: number;
 }
 
 export const publicUser = (row: UserRow) => ({
@@ -21,7 +21,7 @@ export const publicUser = (row: UserRow) => ({
   xp: row.xp,
   streak: row.streak,
   lastActiveDay: row.last_active_day,
-  dailyGoalXp: row.daily_goal_xp,
+  dailyGoalWords: row.daily_goal_words,
 });
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

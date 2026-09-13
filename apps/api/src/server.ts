@@ -8,6 +8,7 @@ import { openDb, type Db } from './lib/db.ts';
 import { verifyToken } from './lib/auth.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
 import { registerCurriculumRoutes } from './routes/curriculum.ts';
+import { registerDailyRoutes } from './routes/daily.ts';
 import { registerProgressRoutes } from './routes/progress.ts';
 import { registerReviewRoutes } from './routes/review.ts';
 
@@ -95,6 +96,7 @@ export function buildApp(options: AppOptions = {}): FastifyInstance {
 
   registerAuthRoutes(app);
   registerCurriculumRoutes(app);
+  registerDailyRoutes(app);
   registerProgressRoutes(app);
   registerReviewRoutes(app);
 

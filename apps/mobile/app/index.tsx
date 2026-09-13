@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { units } from '@maijia/content';
 import { Card, Chip, ProgressBar } from '../src/components/ui';
 import { Scene } from '../src/illustrations/Scene';
-import { api, type Progress } from '../src/lib/api';
+import { api, type DailyPlan, type Progress } from '../src/lib/api';
 import { useSession } from '../src/lib/session';
 import { elevation, light, palette, radius, spacing, type } from '../src/theme';
 
@@ -30,13 +30,19 @@ export default function PathScreen() {
   const router = useRouter();
 
   const [progress, setProgress] = useState<Progress | null>(null);
+  const [daily, setDaily] = useState<DailyPlan | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [offline, setOffline] = useState(false);
 
   const load = useCallback(async () => {
     if (!token) return;
     try {
-      setProgress(await api.progress(token));
+      const [nextProgress, nextDaily] = await Promise.all([
+        api.progress(token),
+        api.daily(token),
+      ]);
+      setProgress(nextProgress);
+      setDaily(nextDaily);
       setOffline(false);
     } catch {
       setOffline(true);
@@ -59,8 +65,10 @@ export default function PathScreen() {
   }
 
   const done = new Map(progress?.lessons.map((l) => [l.lessonId, l]) ?? []);
-  const goal = progress?.dailyGoalXp ?? 30;
-  const todayXp = progress?.todayXp ?? 0;
+  // L'objectif s'exprime en mots, pas en XP : pour un débutant, « 20 mots » est
+  // un engagement lisible là où « 30 XP » ne veut rien dire.
+  const goalWords = daily?.goalWords ?? 20;
+  const learnedToday = daily?.introducedToday ?? 0;
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -82,9 +90,9 @@ export default function PathScreen() {
           <View style={{ flex: 1 }}>
             <Text style={styles.hello}>你好，{user?.displayName ?? ''}</Text>
             <Text style={styles.goalLabel}>
-              Objectif du jour · {todayXp} / {goal} XP
+              Aujourd’hui · {learnedToday} / {goalWords} mots nouveaux
             </Text>
-            <ProgressBar value={todayXp / goal} color={palette.cinnabar} />
+            <ProgressBar value={learnedToday / goalWords} color={palette.cinnabar} />
           </View>
           <Link href="/profile" asChild>
             <Pressable style={styles.streak}>
@@ -99,6 +107,30 @@ export default function PathScreen() {
             Progression non synchronisée — les leçons restent jouables.
           </Text>
         )}
+
+        {/* Séance du jour — point d'entrée principal */}
+        <Link href="/daily" asChild>
+          <Pressable>
+            <Card style={styles.dailyCard}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.dailyLabel}>Séance du jour</Text>
+                <Text style={styles.dailyTitle}>
+                  {daily?.goalReached
+                    ? 'Objectif atteint'
+                    : daily?.curriculumExhausted
+                      ? 'Lexique terminé'
+                      : `${daily?.remaining ?? goalWords} mots à découvrir`}
+                </Text>
+                <Text style={styles.dailySub}>
+                  {daily?.goalReached
+                    ? 'Revenez demain, ou enchaînez sur une leçon.'
+                    : 'Une dizaine de minutes, tout est présenté avant d’être demandé.'}
+                </Text>
+              </View>
+              <Text style={styles.dailyArrow}>→</Text>
+            </Card>
+          </Pressable>
+        </Link>
 
         {/* Révisions dues */}
         {(progress?.dueCount ?? 0) > 0 && (
@@ -217,6 +249,19 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
     textAlign: 'center',
   },
+  dailyCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    backgroundColor: palette.cinnabar,
+    borderColor: palette.cinnabar,
+    marginBottom: spacing.sm,
+    ...elevation(2),
+  },
+  dailyLabel: { ...type.caption, color: '#F6D9D2', textTransform: 'uppercase' },
+  dailyTitle: { ...type.title, color: palette.white, marginTop: 2 },
+  dailySub: { ...type.small, color: '#F3CFC6', marginTop: 4, lineHeight: 18 },
+  dailyArrow: { fontSize: 24, color: palette.white },
   reviewCard: {
     flexDirection: 'row',
     alignItems: 'center',

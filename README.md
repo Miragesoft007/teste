@@ -1,8 +1,12 @@
 # Maijia 迈佳 — le chinois des affaires
 
-Application mobile d'apprentissage du **mandarin des affaires** : le lexique,
-mais surtout les usages professionnels que les cours de langue généralistes
-laissent de côté.
+Application mobile d'apprentissage du mandarin, **du niveau zéro jusqu'au
+chinois des affaires**. On commence par les quatre tons et les pronoms ; on
+finit par savoir lire un « nous allons y réfléchir » pour ce qu'il est.
+
+Le rythme est une **séance quotidienne de 20 mots** : chaque mot est d'abord
+montré et prononcé, jamais deviné, puis contrôlé dans la foulée et repris par
+répétition espacée.
 
 > Ce dépôt contient une première verticale complète et fonctionnelle : parcours,
 > leçons jouables, répétition espacée, comptes et progression. Le périmètre
@@ -10,6 +14,16 @@ laissent de côté.
 > est présenté comme terminé sans l'être.
 
 ## Ce qui distingue le produit
+
+**On part vraiment de zéro.** La première leçon enseigne que 妈 麻 马 骂 se
+prononcent tous « ma » et que seul le ton les sépare. Viennent ensuite les
+pronoms, la négation, les nombres, les dates, les verbes du quotidien et les
+mots interrogatifs — six unités de socle avant la première carte de visite.
+
+**Vingt mots par jour, tenus.** L'objectif s'exprime en mots, pas en points :
+« 20 mots aujourd'hui » est un engagement lisible, « 30 XP » ne veut rien dire.
+La séance puise dans le lexique en suivant l'ordre du parcours, saute ce qui est
+déjà connu, et s'arrête quand l'objectif est atteint.
 
 **Les mises en situation.** À chaque unité, une scène professionnelle réelle :
 on vous tend une carte de visite, un client dit « nous allons y réfléchir ».
@@ -81,29 +95,51 @@ pure, `now` toujours passé en paramètre — c'est ce qui la rend testable.
 
 ## Le contenu
 
-Quatre unités, douze leçons, 47 entrées de lexique :
+**149 mots, 10 unités, 31 leçons, 221 exercices** — environ huit jours à raison
+de 20 mots par jour.
 
-1. **初次见面** — se présenter, échanger les cartes, employer les titres
-2. **公司与职位** — services, fonctions, périmètre de responsabilité
-3. **安排会议** — proposer, confirmer, reporter un créneau
-4. **报价与谈判** — prix, remises, commandes, signaux de refus
+*Socle débutant*
+
+1. **发音与声调** — les quatre tons, bonjour, merci, s'excuser
+2. **我和你** — pronoms, verbe être, négation, se présenter
+3. **数字** — compter, les tranches de dix mille, les prix
+4. **时间** — jours, dates, heures, dans l'ordre chinois
+5. **常用动词** — avoir, vouloir, aller, faire, pouvoir
+6. **提问** — qui, quoi, où, quand, pourquoi, comment
+
+*Chinois des affaires*
+
+7. **初次见面** — se présenter, échanger les cartes, employer les titres
+8. **公司与职位** — services, fonctions, périmètre de responsabilité
+9. **安排会议** — proposer, confirmer, reporter un créneau
+10. **报价与谈判** — prix, remises, commandes, signaux de refus
 
 Sept types d'exercices : reconnaissance du sens, du caractère, à l'oreille,
 choix du ton, reconstitution de phrase, appariement, et **mise en situation**.
 
+Le pinyin est écrit **une syllabe par caractère** (« jīng lǐ », pas « jīnglǐ »).
+L'orthographe standard soude les syllabes d'un mot, ce qui suppose de savoir
+déjà où sont les coupures — exactement ce qu'un débutant ignore. La validation
+impose cet alignement, et le ton de chaque exercice de tonalité est **déduit du
+pinyin** plutôt que ressaisi : la seule source de vérité est l'entrée du
+lexique.
+
 L'intégrité du contenu est vérifiée par des tests *et* au démarrage du serveur :
 référence de lexème inconnue, identifiant dupliqué, leurre identique à la bonne
-réponse, mise en situation sans bonne réponse unique. Le serveur refuse de
-démarrer sur un contenu incohérent plutôt que de servir des exercices injouables.
+réponse, mise en situation sans bonne réponse unique, désaccord entre le ton
+annoncé et le pinyin, syllabes qui ne s'alignent pas sur les caractères. Le
+serveur refuse de démarrer sur un contenu incohérent plutôt que de servir des
+exercices injouables.
 
 ## État du projet
 
 **Fonctionnel et vérifié**
 
-- API complète : inscription, connexion, progression, séries, XP, cartes dues,
-  notation, statistiques — 47 tests passants
+- API complète : inscription, connexion, séance quotidienne, progression,
+  séries, XP, cartes dues, notation, statistiques — 64 tests passants
+- Séance du jour : présentation guidée des mots nouveaux puis contrôle immédiat
 - Parcours, lecteur de leçon (7 types d'exercices), session de révision, profil
-- Six illustrations de scène et la mascotte, vérifiées au rendu
+- Neuf illustrations de scène et la mascotte, vérifiées au rendu
 - Synthèse vocale du mandarin via la voix système (`zh-CN`), avec un mode lent
 
 **Non fait, et assumé comme tel**
@@ -112,8 +148,14 @@ démarrer sur un contenu incohérent plutôt que de servir des exercices injouab
   sans erreur (`tsc` strict sur les trois paquets) et l'API a été éprouvée de
   bout en bout, mais aucun écran n'a été vu tourner : cet environnement n'a ni
   simulateur ni téléphone. C'est la première chose à faire.
-- Les unités 5 (banquet) et 6 (déplacement) n'ont que leur illustration, pas
-  encore leur contenu.
+- Huit jours de contenu à 20 mots par jour. Pour tenir un mois, il faut environ
+  450 mots de plus ; l'ossature (générateur de leçons, validation) est prête,
+  c'est du contenu à écrire.
+- Les scènes « banquet » et « déplacement professionnel » sont dessinées mais
+  leurs unités n'ont pas encore de contenu.
+- Pas d'objectif réglable depuis l'application : l'API accepte le réglage
+  (`PATCH /daily/goal`, borné entre 5 et 50 mots), l'écran de profil ne l'expose
+  pas encore.
 - Pas de tracé de caractères, pas d'audio enregistré par un locuteur natif, pas
   de notifications, pas de mode hors-ligne pour la progression (les résultats
   d'une leçon jouée sans réseau sont affichés mais pas conservés).

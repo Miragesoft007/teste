@@ -124,9 +124,9 @@ export function registerProgressRoutes(app: FastifyInstance): void {
       new Date().toISOString(),
     ) ?? { n: 0 };
 
-    const user = queryOne<{ xp: number; streak: number; daily_goal_xp: number }>(
+    const user = queryOne<{ xp: number; streak: number }>(
       app.db,
-      'SELECT xp, streak, daily_goal_xp FROM users WHERE id = ?',
+      'SELECT xp, streak FROM users WHERE id = ?',
       userId,
     );
     if (!user) throw httpError(404, 'Utilisateur introuvable');
@@ -134,7 +134,8 @@ export function registerProgressRoutes(app: FastifyInstance): void {
     return {
       totalXp: user.xp,
       streak: user.streak,
-      dailyGoalXp: user.daily_goal_xp,
+      // L'objectif quotidien est en mots et vit sur /daily : l'exposer aussi
+      // ici en XP donnerait deux chiffres concurrents pour la même idée.
       // substr sur l'ISO donne le jour UTC ; dayKey donne le jour local. L'écart
       // ne se voit qu'en soirée dans les fuseaux à l'est de UTC, acceptable
       // tant que le client n'affiche qu'une jauge.
